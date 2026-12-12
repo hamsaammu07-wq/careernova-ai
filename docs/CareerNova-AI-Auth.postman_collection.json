@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "CareerNova AI - Authentication API",
+    "description": "Postman collection for testing Candidate/Recruiter registration, JWT login, role-based access, and logout.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "jwtToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Register Candidate",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"CANDIDATE\",\n  \"fullName\": \"Aarav Sharma\",\n  \"email\": \"aarav.postman@careernova.ai\",\n  \"password\": \"StrongPass123!\",\n  \"location\": \"Hyderabad, IN\",\n  \"primarySkills\": \"Java 21, Spring Boot, React\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "3. Register Recruiter",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"RECRUITER\",\n  \"fullName\": \"Priya Menon\",\n  \"email\": \"priya.postman@finpulse.tech\",\n  \"password\": \"StrongPass123!\",\n  \"companyName\": \"FinPulse Technologies\",\n  \"designation\": \"Lead Technical Recruiter\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "4. Login (Candidate / Recruiter / Admin)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data.token) {",
+              "  pm.collectionVariables.set('jwtToken', json.data.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.postman@careernova.ai\",\n  \"password\": \"StrongPass123!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "5. Get Current User (/api/auth/me)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "6. Access Protected Candidate Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/api/candidate/profile"
+      }
+    },
+    {
+      "name": "7. Logout (Revoke JWT)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    }
+  ]
+}

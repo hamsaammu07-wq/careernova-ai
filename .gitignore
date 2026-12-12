@@ -1,0 +1,44 @@
+# Dependencies & Build Artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+backend/target/
+backend/.mvn/
+
+# Environment & Secrets (Never commit credentials, JWT secrets, or API keys)
+.env
+.env.*
+!.env.example
+!.env.development
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+!frontend/.env.development
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+application-secrets.*
+secrets/
+
+# Uploaded Resumes, Runtime Data & Logs
+uploads/
+backend/uploads/
+target/
+*.log
+logs/
+
+# IDE & OS Files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
